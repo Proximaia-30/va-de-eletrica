@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vá de Elétrica · Mobilidade elétrica no RJ</title>
+<link rel="icon" href="assets/favicon.png">
+<meta name="description" content="Scooters elétricas novas e seminovas no Rio de Janeiro, com oficina própria, garantia e suporte especializado. Fale com a Vá de Elétrica no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vá de Elétrica">
+<meta property="og:title" content="Vá de Elétrica · Mobilidade elétrica no RJ">
+<meta property="og:description" content="Scooters elétricas novas e seminovas no Rio de Janeiro, com oficina própria, garantia e suporte especializado. Fale com a loja no WhatsApp.">
+<meta property="og:url" content="https://proximaia-30.github.io/va-de-eletrica/">
+<meta property="og:image" content="https://proximaia-30.github.io/va-de-eletrica/assets/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://proximaia-30.github.io/va-de-eletrica/assets/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vá de Elétrica · Mobilidade elétrica no RJ">
+<meta name="twitter:description" content="Scooters elétricas novas e seminovas no Rio de Janeiro, com oficina própria, garantia e suporte especializado.">
+<meta name="twitter:image" content="https://proximaia-30.github.io/va-de-eletrica/assets/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0a0f1e; --navy:#101a33; --org:#ff7a1a; --amb:#ffb020; --txt:#f4f6ff; --mut:#a8b0cc; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  .track{height:920vh;position:relative}
+
+  /* ---------- fixed stage ---------- */
+  .stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .glow{position:absolute;width:130vw;height:70vh;left:-15vw;bottom:-25vh;
+    background:radial-gradient(ellipse at 50% 100%, rgba(255,122,26,.22), transparent 62%)}
+  .glow2{position:absolute;width:80vw;height:50vh;right:-30vw;top:-20vh;
+    background:radial-gradient(ellipse at 50% 0%, rgba(255,176,32,.10), transparent 60%)}
+  .grid-lines{position:absolute;inset:-10vh -20vw;opacity:.14;
+    background-image:linear-gradient(rgba(255,150,60,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,150,60,.28) 1px,transparent 1px);
+    background-size:72px 72px;transform:perspective(700px) rotateX(58deg) translateY(22vh) scale(1.7)}
+  .speedline{position:absolute;height:2px;width:34vw;left:-40vw;top:62vh;opacity:0;
+    background:linear-gradient(90deg,transparent,rgba(255,150,60,.55),transparent);will-change:transform,opacity}
+
+  .shadow{position:absolute;left:50%;top:63%;width:70vw;height:4.5vh;transform:translate(-50%,0);
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.62), transparent 65%);will-change:transform,opacity}
+
+  /* ---------- bike group ---------- */
+  .bike{position:absolute;left:50%;top:56%;width:min(96vw,78vh);aspect-ratio:1132/877;
+    transform:translate(-50%,-50%);will-change:transform,opacity}
+  .bike img{position:absolute;user-select:none;-webkit-user-drag:none}
+  .bike .body{inset:0;width:100%;height:100%;z-index:1}
+  .bike .wr{left:2.39%;top:63.63%;width:29.33%;aspect-ratio:1;will-change:transform;z-index:2}
+  .bike .wf{left:70.67%;top:63.51%;width:28.8%;aspect-ratio:1;will-change:transform;z-index:2}
+  .bike .br{left:6.18%;top:68.42%;width:25.53%;z-index:3;pointer-events:none}
+  .bike .bf{left:82.69%;top:63.63%;width:4.86%;z-index:3;pointer-events:none}
+
+  /* ---------- zoom details ---------- */
+  .zimg{position:fixed;left:50%;top:44%;width:min(96vw,80vh);z-index:1;pointer-events:none;
+    transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity;filter:brightness(1.14) contrast(1.04);
+    -webkit-mask-image:radial-gradient(ellipse 82% 82% at 50% 50%, #000 58%, transparent 88%);
+    mask-image:radial-gradient(ellipse 82% 82% at 50% 50%, #000 58%, transparent 88%)}
+  .sheen{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.30) 48%, rgba(170,200,255,.42) 52%, rgba(255,255,255,.30) 56%, transparent 66%);
+    background-size:260% 100%;background-repeat:no-repeat;background-position:125% 0;
+    -webkit-mask-image:url('assets/bike-body.webp');mask-image:url('assets/bike-body.webp');
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    will-change:background-position}
+
+  /* ---------- text slides ---------- */
+  .slide{position:fixed;inset:0;display:flex;flex-direction:column;padding:0 8vw;z-index:2;
+    opacity:0;transform:translateY(5vh);will-change:opacity,transform;pointer-events:none}
+  .kicker{font-size:11px;letter-spacing:.38em;color:var(--org);text-transform:uppercase;margin-bottom:16px;font-weight:600;display:flex;align-items:center;gap:12px}
+  .kicker::before{content:'';width:26px;height:2px;background:linear-gradient(90deg,var(--org),transparent);flex:none}
+  h1{font-family:'Sora',sans-serif;font-size:clamp(36px,10.5vw,48px);line-height:1.04;font-weight:800;letter-spacing:-.025em;max-width:13ch}
+  h1 .line{display:block;will-change:transform,opacity}
+  h2{font-family:'Sora',sans-serif;font-size:clamp(27px,7.4vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:16ch}
+  .sub{margin-top:18px;color:var(--mut);font-size:15px;line-height:1.6;max-width:34ch;font-weight:400}
+  h1,h2{color:transparent;background:linear-gradient(180deg,#ffffff 30%,#c7d2e8 70%,#eef2fb 100%);-webkit-background-clip:text;background-clip:text}
+  .accent{background:linear-gradient(100deg,#ffb04d 0%,#ff8f2d 35%,#ffd9a0 50%,#ff8f2d 65%,#e87a10 100%);background-size:200% 100%;animation:sheenTxt 5s linear infinite;
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes sheenTxt{0%{background-position:0% 0}100%{background-position:200% 0}}
+
+  .cards{display:flex;flex-direction:column;gap:12px;max-width:330px;margin-top:22px}
+  .card{background:linear-gradient(rgba(13,19,38,.92),rgba(13,19,38,.92)) padding-box, linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,150,60,.28) 45%, rgba(140,160,200,.14) 70%, rgba(255,255,255,.18)) border-box;
+    border:1px solid transparent;border-radius:16px;padding:14px 17px;backdrop-filter:blur(6px)}
+  .card b{display:block;font-size:17px;letter-spacing:-.01em}
+  .card span{color:var(--mut);font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
+  .card b i{font-style:normal;color:var(--org)}
+
+  .mcard{position:fixed;z-index:2;left:50%;top:46%;width:min(80vw,60vh);transform:translate(-50%,-50%);
+    transform-origin:50% 0%;opacity:0;will-change:transform;transition:opacity .01s;
+    background:linear-gradient(#0d1326,#0d1326) padding-box, linear-gradient(135deg, rgba(255,255,255,.32), rgba(255,150,60,.30) 45%, rgba(140,160,200,.16) 70%, rgba(255,255,255,.20)) border-box;
+    border:1px solid transparent;border-radius:22px;padding:20px 18px 16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .mcard img{width:100%;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5));
+    background:radial-gradient(ellipse 90% 80% at 50% 65%, #1a2542 0%, #0c1226 72%);border-radius:16px}
+  .mcard .mname{margin-top:10px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+  .mcard .mtag{color:var(--mut);font-size:12.5px;margin-top:2px}
+  .mcard .mprice{margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--org);font-weight:700}
+
+  .zcap{position:fixed;z-index:2;left:8vw;right:8vw;bottom:10vh;opacity:0;transform:translateY(5vh);will-change:opacity,transform;text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}
+  .zcap h2{margin-top:0}
+  .zcap .num{font-size:11px;letter-spacing:.3em;color:var(--mut);margin-bottom:10px}
+  .zcap .num b{color:var(--org)}
+
+  .shotcard{position:fixed;z-index:1;left:8vw;right:8vw;top:14vh;border-radius:20px;overflow:hidden;
+    opacity:0;transform:translateY(6vh) scale(.96);box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid rgba(255,150,60,.25);will-change:opacity,transform}
+  .shotcard img{width:100%;display:block}
+  .shotcard .cap{padding:14px 16px;background:rgba(13,19,38,.94);font-size:13px;color:var(--mut);line-height:1.5}
+  .shotcard .cap b{color:var(--txt);display:block;font-size:14.5px;margin-bottom:2px}
+
+  .cta{position:fixed;z-index:2;left:8vw;right:8vw;bottom:10vh;display:flex;flex-direction:column;gap:14px;
+    opacity:0;transform:translateY(5vh);will-change:opacity,transform}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#22c15e;color:#fff;
+    font-weight:700;font-size:16.5px;padding:16px 22px;border-radius:16px;text-decoration:none;
+    box-shadow:0 12px 34px rgba(34,193,94,.35);pointer-events:auto}
+  .price-note{text-align:center;color:var(--mut);font-size:12px}
+
+  .brandbar{position:fixed;z-index:3;top:0;left:0;right:0;padding:12px 6vw;display:flex;align-items:center;gap:10px;
+    background:linear-gradient(rgba(10,15,30,.88),transparent)}
+  .brandbar img{height:64px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
+  .brandbar b span{color:var(--org)}
+
+  .foot{position:fixed;z-index:2;left:0;right:0;bottom:0;padding:8px 8vw 10px;text-align:center;
+    color:var(--mut);font-size:10.5px;line-height:1.5;opacity:0;background:linear-gradient(transparent,rgba(10,15,30,.92))}
+
+
+  .btn svg{width:20px;height:20px;flex:none}
+  .mwa{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 14px;border-radius:999px;
+    background:#22c15e;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-decoration:none;
+    box-shadow:0 6px 16px rgba(34,193,94,.35);pointer-events:auto}
+  .mwa svg{width:15px;height:15px;flex:none}
+  .foot .social{display:flex;justify-content:center;gap:12px;margin-bottom:2px}
+  .foot .social a{display:flex;width:30px;height:30px;pointer-events:auto}
+  .foot .social svg{width:30px;height:30px}
+  .cookie{position:fixed;z-index:9;left:12px;right:12px;bottom:12px;background:#141c38;border:1px solid rgba(255,150,60,.3);
+    border-radius:14px;padding:13px 15px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:9px;
+    transition:opacity .4s, transform .4s}
+  .cookie .row{display:flex;gap:10px}
+  .cookie button{flex:1;border:0;border-radius:10px;padding:10px 0;font-weight:700;font-size:13px;cursor:pointer}
+  .ck-ok{background:var(--org);color:#fff}
+  .ck-no{background:transparent;color:var(--mut);border:1px solid rgba(168,176,204,.35)!important}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="brandbar"><img src="assets/logo-full.svg" alt="Vá de Elétrica"></div>
+
+<div class="stage">
+  <div class="grid-lines"></div>
+  <div class="glow"></div>
+  <div class="glow2"></div>
+  <div class="speedline" id="sp1"></div>
+  <div class="speedline" id="sp2" style="top:70vh"></div>
+  <div class="shadow" id="shadow"></div>
+  <div class="bike" id="bike">
+    <img class="wr" id="wr" src="assets/wheel-rear-spin.webp" alt="">
+    <img class="wf" id="wf" src="assets/wheel-front-spin.webp" alt="">
+    <img class="body" src="assets/bike-body.webp" alt="Scooter elétrica X11">
+    <img class="br" src="assets/bars-rear.png" alt="">
+    <img class="bf" src="assets/bars-front.png" alt="">
+    <div class="sheen" id="sheen"></div>
+  </div>
+  <img class="zimg" id="z0" src="assets/detail-headlight.webp" alt="Farol LED">
+  <img class="zimg" id="z1" src="assets/detail-cockpit.webp" alt="Guidão e espelhos">
+  <img class="zimg" id="z2" src="assets/detail-seat.webp" alt="Banco em couro">
+  <img class="zimg" id="z3" src="assets/detail-wheel.webp" alt="Roda e freio a disco">
+</div>
+
+<div class="shotcard" id="shotcard">
+  <img src="assets/scene-showroom.jpg" alt="Showroom da Vá de Elétrica">
+  <div class="cap"><b>Visite a loja</b>Estrada Engenho d'Água, 260 · Anil — em frente ao ParkShopping Jacarepaguá</div>
+</div>
+
+<section class="slide" id="s0" style="justify-content:flex-start;padding-top:13vh">
+  <div class="kicker">Mobilidade elétrica · Jacarepaguá</div>
+  <h1><span class="line" id="h1a">A loja que coloca</span><span class="line" id="h1b">o Rio sobre <span class="accent">duas rodas elétricas</span></span></h1>
+  <p class="sub">Scooters e bikes elétricas com o menor preço do RJ e oficina própria. Role para conhecer.</p>
+</section>
+
+<section class="slide" id="s1" style="justify-content:flex-start;padding-top:12vh">
+  <div class="kicker">Por que a Vá de Elétrica</div>
+  <h2>Preço, confiança e <span class="accent">oficina própria</span></h2>
+  <div class="cards">
+    <div class="card"><b><i>Menor preço</i> do RJ</b><span>Mobilidade elétrica que cabe no bolso</span></div>
+    <div class="card"><b><i>Oficina própria</i> especializada</b><span>Manutenção com quem entende de elétrica</span></div>
+    <div class="card"><b>Perto de você</b><span>Anil, em frente ao ParkShopping Jacarepaguá</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s2" style="justify-content:flex-start;padding-top:11vh">
+  <div class="kicker">Destaque da loja</div>
+  <h2>Scooter <span class="accent">X11 1000W</span></h2>
+  <p class="sub">Continue rolando e chegue mais perto.</p>
+</section>
+
+<section class="slide" id="s5" style="justify-content:flex-start;padding-top:11vh">
+  <div class="kicker">Na loja agora</div>
+  <h2>Modelos que você <span class="accent">encontra aqui</span></h2>
+</section>
+
+<div class="mcard" id="m0">
+  <img src="assets/model-x11.webp" alt="Scooter X11 1000W">
+  <div class="mname">Scooter <span class="accent">X11 1000W</span></div>
+  <div class="mtag">O destaque da loja: estilo e presença.</div>
+  <div class="mprice">Preço sob consulta</div>
+  <a class="mwa" href="https://wa.me/5521983437890?text=Oi%2C%20tenho%20interesse%20na%20Scooter%20X11%201000W"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar no WhatsApp</a>
+</div>
+<div class="mcard" id="m1">
+  <img src="assets/model-maggie.webp" alt="Scooter Maggie 1000W">
+  <div class="mname">Scooter <span class="accent">Maggie 1000W</span></div>
+  <div class="mtag">Prática no dia a dia, com cestinha e encosto.</div>
+  <div class="mprice">Preço sob consulta</div>
+  <a class="mwa" href="https://wa.me/5521983437890?text=Oi%2C%20tenho%20interesse%20na%20Scooter%20Maggie%201000W"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar no WhatsApp</a>
+</div>
+<div class="mcard" id="m2">
+  <img src="assets/model-raptor.webp" alt="Scooter Raptor">
+  <div class="mname">Scooter <span class="accent">Raptor</span></div>
+  <div class="mtag">Postura esportiva, com baú para levar tudo.</div>
+  <div class="mprice">Preço sob consulta</div>
+  <a class="mwa" href="https://wa.me/5521983437890?text=Oi%2C%20tenho%20interesse%20na%20Scooter%20Raptor"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar no WhatsApp</a>
+</div>
+
+<div class="zcap" id="c0">
+  <div class="num"><b>01</b> / 04</div>
+  <h2>Farol redondo <span class="accent">full LED</span></h2>
+  <p class="sub">Enxergue e seja visto em qualquer horário.</p>
+</div>
+<div class="zcap" id="c1">
+  <div class="num"><b>02</b> / 04</div>
+  <h2>Guidão elevado com <span class="accent">espelhos</span></h2>
+  <p class="sub">Posição de pilotagem confortável e visão total.</p>
+</div>
+<div class="zcap" id="c2">
+  <div class="num"><b>03</b> / 04</div>
+  <h2>Banco em couro <span class="accent">costurado</span></h2>
+  <p class="sub">Com encosto traseiro para quem vai junto.</p>
+</div>
+<div class="zcap" id="c3">
+  <div class="num"><b>04</b> / 04</div>
+  <h2>Freio a disco e <span class="accent">suspensão</span></h2>
+  <p class="sub">Segurança e estabilidade em qualquer piso.</p>
+</div>
+
+<section class="slide" id="s3" style="justify-content:flex-end;padding-bottom:16vh">
+  <div class="kicker">Venha conhecer</div>
+  <h2>O futuro está <span class="accent">na loja</span></h2>
+  <p class="sub">Sinta a X11 de perto antes de decidir.</p>
+</section>
+
+<section class="slide" id="s4" style="justify-content:flex-start;padding-top:12vh">
+  <div class="kicker">Fale com a loja</div>
+  <h2>Sua scooter nova está a <span class="accent">uma mensagem</span></h2>
+</section>
+
+<div class="cta" id="cta">
+  <a class="btn" href="https://wa.link/ql5gdn"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar a Vá de Elétrica no WhatsApp</a>
+  <div class="price-note">Preços e condições sob consulta · fale com a loja</div>
+</div>
+
+<div class="foot" id="foot"><div class="social"><a href="https://www.instagram.com/va_de_eletrica" aria-label="Instagram da Vá de Elétrica"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><g transform="translate(3.4,3.4) scale(0.716)" fill="#fff"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></g></svg></a><a href="https://wa.link/ql5gdn" aria-label="WhatsApp da Vá de Elétrica"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#25D366"/><g transform="translate(3.4,3.4) scale(0.716)" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></g></svg></a></div><div>Demo feita pela Próxima IA</div></div>
+
+<div class="cookie" id="cookie">
+  <div>Usamos cookies para melhorar sua experiência. Você aceita?</div>
+  <div class="row"><button class="ck-no" onclick="var c=document.getElementById('cookie');c.style.opacity=0;c.style.transform='translateY(20px)';setTimeout(function(){c.remove()},400)">Recusar</button>
+  <button class="ck-ok" onclick="var c=document.getElementById('cookie');c.style.opacity=0;c.style.transform='translateY(20px)';setTimeout(function(){c.remove()},400)">Aceitar</button></div>
+</div>
+
+<div class="track"></div>
+
+<script>
+(function(){
+  var bike=document.getElementById('bike'), shadow=document.getElementById('shadow'),
+      wr=document.getElementById('wr'), wf=document.getElementById('wf'),
+      sp1=document.getElementById('sp1'), sp2=document.getElementById('sp2'),
+      sheen=document.getElementById('sheen');
+  var slides=[0,1,2,3,4,5].map(function(i){return document.getElementById('s'+i)});
+  var h1a=document.getElementById('h1a'), h1b=document.getElementById('h1b');
+  var mcs=[0,1,2].map(function(i){return document.getElementById('m'+i)});
+  var zs=[0,1,2,3].map(function(i){return document.getElementById('z'+i)});
+  var cs=[0,1,2,3].map(function(i){return document.getElementById('c'+i)});
+  var shot=document.getElementById('shotcard'), cta=document.getElementById('cta'), foot=document.getElementById('foot');
+  function seg(p,a,b){ if(p<=a)return 0; if(p>=b)return 1; var t=(p-a)/(b-a); return t*t*(3-2*t); }
+  function lerp(a,b,t){return a+(b-a)*t}
+  var p=0, last=0, rot=0, prevX=null;
+
+  function frame(now){
+    var max=document.body.scrollHeight-innerHeight;
+    var raw=max>0? (window.scrollY/max):0;
+    var dt=Math.min(.05,(now-last)/1000)||0.016; last=now;
+    var k=0.16; p+=(raw-p)*(1-Math.pow(1-k,dt*60));
+
+    var vw=innerWidth/100, vh=innerHeight/100;
+
+    /* ---- bike horizontal travel (vw), forward = right ---- */
+    var x;
+    if(p<0.10){ x=lerp(-72,0,seg(p,0.02,0.10)); }          // hero: rides in
+    else if(p<0.24){ x=lerp(0,27,seg(p,0.13,0.23)); }        // parks right for store cards
+    else if(p<0.36){ x=lerp(20,-4,seg(p,0.25,0.34)); }       // back to center, big
+    else if(p<0.72){ x=lerp(-4,-40,seg(p,0.37,0.44)); }      // dives into headlight zoom
+    else if(p<0.945){ x=-72; }                                 // hidden offscreen
+    else { x=lerp(-72,2,seg(p,0.955,0.99)); }                  // returns for CTA
+
+    var s=1, y=56, op=1;
+    s=lerp(1,0.82,seg(p,0.13,0.23));
+    s=lerp(s,1.06,seg(p,0.25,0.34));
+    y=lerp(56,63,seg(p,0.13,0.20));
+    y=lerp(y,56,seg(p,0.25,0.32));
+    var dive=seg(p,0.37,0.44);
+    s=lerp(s,3.4,dive); y=lerp(y,64,dive);
+    op=(1-0.72*seg(p,0.135,0.17)*(1-seg(p,0.215,0.245)))*(1-seg(p,0.40,0.45));
+    if(p>=0.72&&p<0.945) op=0;
+    op=Math.max(op, seg(p,0.955,0.975)*(p>=0.945?1:0));
+    if(p>=0.955){ s=0.9; y=47; }
+    shadow.style.opacity=op*0.85*(1-dive*0.6);
+
+    /* ---- wheel rolling physics ---- */
+    var bodyWpx=bike.offsetWidth*s;
+    var rPx=bodyWpx*0.144;                       // wheel radius on screen
+    var xPx=x*vw;
+    if(prevX===null) prevX=xPx;
+    var dx=xPx-prevX; prevX=xPx;
+    if(rPx>1) rot+=(dx/rPx)*180/Math.PI;         // rolling: right=clockwise, reverse on scroll-up
+    var bob=Math.sin(xPx*0.045)*1.6*Math.min(1,Math.abs(dx)/10);
+    var lean=Math.max(-2.2,Math.min(2.2,-dx*0.05));
+
+    bike.style.transform='translate(calc(-50% + '+x+'vw), calc(-50% + '+bob+'px)) scale('+s+') rotate('+lean+'deg)';
+    bike.style.top=y+'%';
+    bike.style.opacity=op;
+    wr.style.transform='rotate('+rot+'deg)';
+    wf.style.transform='rotate('+rot+'deg)';
+    shadow.style.transform='translate(calc(-50% + '+x+'vw),0) scaleX('+Math.min(s,1.1)+')';
+    var spd=Math.min(1,Math.abs(dx)/26);
+    sp1.style.opacity=spd*0.7; sp2.style.opacity=spd*0.5;
+    sp1.style.transform='translateX('+(xPx<prevX?0:0)+'px) scaleX('+(0.5+spd)+')';
+
+    /* ---- slides ---- */
+    var win=[[-0.02,0.07],[0.135,0.245],[0.265,0.365],[0.915,0.965],[0.985,1.04],[0.756,0.89]];
+    slides.forEach(function(el,i){
+      var w=win[i], v=seg(p,w[0],w[0]+0.035)*(1-seg(p,w[1]-0.02,w[1]+0.025));
+      el.style.opacity=v; el.style.transform='translateY('+((1-v)*5)+'vh)';
+    });
+    /* kinetic hero: title words split outward as bike rides in */
+    var hs=seg(p,0.035,0.075);
+    h1a.style.transform='translateX('+(-hs*58)+'vw)'; h1a.style.opacity=1-hs;
+    h1b.style.transform='translateX('+(hs*58)+'vw)'; h1b.style.opacity=1-hs;
+
+    /* ---- zoom details 0.40..0.74, each 0.085 wide ---- */
+    zs.forEach(function(el,i){
+      var a=0.40+i*0.085, b=a+0.085;
+      var v=seg(p,a,a+0.025)*(1-seg(p,b-0.02,b)); // each stage fully hidden before the next appears
+      var t=seg(p,a,b);
+      var sc=lerp(1.03,1.14,t);
+      el.style.opacity=v;
+      el.style.visibility=v>0?'visible':'hidden';
+      el.style.transform='translate(-50%,-50%) scale('+sc+') translateY('+lerp(1.2,-1.2,t)+'vh)';
+      var cv=seg(p,a+0.005,a+0.03)*(1-seg(p,b-0.03,b-0.008));
+      cs[i].style.opacity=cv; cs[i].style.transform='translateY('+((1-cv)*5)+'vh)';
+    });
+    sheen.style.backgroundPosition=(125-p*150)+'% 0';
+
+    /* ---- model cards: stacking (danielpetho math) 0.762..0.90 ---- */
+    var stackEnd=0.90;
+    mcs.forEach(function(el,i){
+      var a=0.762+i*0.046;
+      var vin=seg(p,a,a+0.02);
+      var settle=seg(p,a+0.02,stackEnd);        // grows while later cards land
+      var scaleTo=1-(2-i)*0.05;
+      var sc=lerp(lerp(0.92,1,vin), lerp(1,scaleTo,settle), settle);
+      var yOff=(1-vin)*22 + i*2.2*settle;
+      el.style.opacity=vin;
+      el.style.zIndex=10+i;
+      el.style.transform='translate(-50%,-50%) translateY('+yOff+'vh) scale('+sc+')';
+      var outFade=1-seg(p,0.895,0.918);
+      el.style.opacity=vin*outFade;
+    });
+
+    var sv=seg(p,0.912,0.938)*(1-seg(p,0.95,0.97));
+    shot.style.opacity=sv; shot.style.transform='translateY('+((1-sv)*6)+'vh) scale('+lerp(.95,1,sv)+')';
+    var cvv=seg(p,0.988,1.0); cta.style.opacity=cvv; cta.style.transform='translateY('+((1-cvv)*5)+'vh)';
+    foot.style.opacity=seg(p,0.992,1.0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
